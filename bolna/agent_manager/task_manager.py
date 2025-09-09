@@ -2182,6 +2182,16 @@ class TaskManager(BaseManager):
                 if self.generate_precise_transcript:
                     current_ts = time.time()
                     await self.sync_history(self.mark_event_meta_data.mark_event_meta_data.items(), current_ts)
+                
+                # Wait for LLM task to complete before ending conversation
+                if self.llm_task is not None:
+                    logger.info("Waiting for LLM task to complete before ending conversation")
+                    try:
+                        await self.llm_task
+                        logger.info("LLM task completed successfully")
+                    except Exception as e:
+                        logger.error(f"Error waiting for LLM task: {e}")
+                
                 logger.info("Conversation completed")
                 self.conversation_ended = True
             else:

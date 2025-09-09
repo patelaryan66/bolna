@@ -40,6 +40,11 @@ class TelephonyOutputHandler(DefaultOutputHandler):
                 self.stream_sid = meta_info.get('stream_sid', None)
 
             try:
+                # Check if audio_chunk is None or empty
+                if audio_chunk is None:
+                    logger.info("Audio chunk is None, skipping processing")
+                    return
+                
                 if len(audio_chunk) == 1:
                     audio_chunk += b'\x00'
 
